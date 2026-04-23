@@ -2,7 +2,7 @@
 
 A fullscreen-friendly volleyball scoreboard for courtside or hall use. It provides large flip-style score cards for two teams, an elapsed match timer, a directional service indicator, keyboard shortcuts, and volleyball win/deuce handling.
 
-![FlipScore screenshot](/Users/gerald_yong/Documents/Codex/2026-04-23-create-an-application-that-can-be/FlipScore.png)
+![FlipScore screenshot](FlipScore.png)
 
 ## Features
 
