@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volleyball Flip Scoreboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="scoreboard" class="scoreboard" aria-label="Volleyball scoreboard">
+      <article class="team-panel" data-team="left">
+        <label class="team-name-field">
+          <input id="left-team-name" type="text" value="Team A" maxlength="18" aria-label="Left team name">
+        </label>
+
+        <div class="board-frame">
+          <div class="team-controls" aria-label="Left team score controls">
+            <button class="score-button add" data-action="increment" data-team="left">+1</button>
+            <button class="score-button subtract" data-action="decrement" data-team="left">-1</button>
+          </div>
+
+          <div class="score-card" aria-live="polite">
+            <div class="score-value" id="left-score" data-score="0">
+              <span class="score-face score-current">0</span>
+              <span class="score-face score-next">0</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="center-column" aria-label="Match controls">
+        <div class="clock-panel">
+          <p class="eyebrow">Elapsed Time</p>
+          <div class="clock-row">
+            <div id="clock" class="clock-display" aria-live="polite" aria-label="Elapsed time"></div>
+            <div class="clock-controls">
+              <button id="start-pause-clock" class="control-button accent">Start</button>
+              <button id="reset-clock" class="control-button">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="deuce-indicator" class="deuce-indicator" aria-live="polite" aria-hidden="true">Deuce</div>
+
+        <button id="service-toggle" class="center-service-toggle" aria-pressed="true" aria-label="Toggle serving team">
+          <span id="service-indicator-arrow" class="service-arrow" aria-hidden="true">←</span>
+          <span class="service-status">Serve</span>
+          <span id="service-indicator-team" class="service-team">Team A</span>
+        </button>
+
+      </aside>
+
+      <article class="team-panel" data-team="right">
+        <label class="team-name-field">
+          <input id="right-team-name" type="text" value="Team B" maxlength="18" aria-label="Right team name">
+        </label>
+
+        <div class="board-frame">
+          <div class="score-card" aria-live="polite">
+            <div class="score-value" id="right-score" data-score="0">
+              <span class="score-face score-current">0</span>
+              <span class="score-face score-next">0</span>
+            </div>
+          </div>
+
+          <div class="team-controls" aria-label="Right team score controls">
+            <button class="score-button add" data-action="increment" data-team="right">+1</button>
+            <button class="score-button subtract" data-action="decrement" data-team="right">-1</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="footer-bar">
+      <section class="shortcut-bar" aria-label="Keyboard shortcuts">
+        <p><strong>Shortcuts:</strong> <kbd>A</kbd> left +1, <kbd>Z</kbd> left -1, <kbd>K</kbd> right +1, <kbd>M</kbd> right -1, <kbd>S</kbd> swap service, <kbd>Space</kbd> start/pause clock.</p>
+      </section>
+
+      <div class="footer-actions">
+        <button id="swap-sides" class="control-button">Flip Layout</button>
+        <button id="reset-all" class="control-button danger">Reset Match</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="flipscore.js"></script>
+</body>
+</html>
